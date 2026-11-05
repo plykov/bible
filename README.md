@@ -68,6 +68,9 @@ Share → Add to Home Screen (Safari on iPhone/iPad).
   **Offline** page (`#/offline`) downloads whole sets in advance (Hebrew Bible text 38 MB, NT
   text 13 MB, dictionaries, LSJ, occurrences, search, syntax, Dead Sea Scrolls, Septuagint;
   about 143 MB in all), shows storage used, and requests persistent storage.
+- **Text size:** the **Aa** button in the top bar sets the overall text size (80–160%) and,
+  separately, the Hebrew & Greek size (80–200%). Settings are saved on the device and applied
+  before the first paint.
 - **Updates:** `scripts/build_pwa.py` writes the shell version into `web/sw.js`. After each
   deploy the app shows "A new version is available — Reload"; downloaded data is kept.
 

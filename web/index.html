@@ -9,6 +9,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Hebrew:wght@400;600&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="app/style.css">
+  <script>
+    // Apply the saved text size before first paint (see app/textsize.js).
+    try {
+      const t = JSON.parse(localStorage.getItem("text-size") || "{}");
+      if (t.ui) document.documentElement.style.setProperty("--ui-scale", t.ui);
+      if (t.orig) document.documentElement.style.setProperty("--orig-scale", t.orig);
+    } catch {}
+  </script>
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#2f5d8a">
   <meta name="apple-mobile-web-app-capable" content="yes">

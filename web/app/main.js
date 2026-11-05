@@ -7,6 +7,7 @@ import { renderAbout } from "./views/about.js";
 import { renderDssVariants } from "./views/dss.js";
 import { renderOffline } from "./views/offline.js";
 import { initPwa } from "./pwa.js";
+import { initTextSize } from "./textsize.js";
 import { renderReader } from "./views/reader.js";
 import { renderSearch } from "./views/search.js";
 import { renderWord } from "./views/word.js";
@@ -83,3 +84,5 @@ document.getElementById("searchForm").addEventListener("submit", (e) => {
   route();
   initPwa();
 })();
+
+initTextSize();

@@ -31,7 +31,10 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--ui); }
+/* Text size: --ui-scale scales everything (rem-based), --orig-scale only Hebrew/Aramaic/Greek.
+   Set by app/textsize.js and an inline script in index.html (before first paint). */
+html { font-size: calc(100% * var(--ui-scale, 1)); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 0.9375rem/1.5 var(--ui); }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 h1 { font-size: 1.6rem; margin: 0.4em 0; }
@@ -94,9 +97,9 @@ select { font: inherit; padding: 6px; border-radius: 6px; border: 1px solid var(
 }
 .word:hover { border-color: var(--line); background: var(--surface); }
 .word.selected, .word.hit { border-color: var(--accent); background: var(--accent-soft); }
-.word .orig { font-size: 1.45rem; line-height: 1.7; }
+.word .orig { font-size: calc(1.45rem * var(--orig-scale, 1)); line-height: 1.7; }
 .ot .word .orig { font-family: var(--heb); }
-.nt .word .orig { font-family: var(--grk); font-size: 1.3rem; }
+.nt .word .orig { font-family: var(--grk); font-size: calc(1.3rem * var(--orig-scale, 1)); }
 .word .translit { font-size: 0.8rem; color: var(--muted); font-style: italic; direction: ltr; }
 .word .gloss { font-size: 0.85rem; direction: ltr; max-width: 12em; }
 .word .strong, .word .morph { font-size: 0.72rem; color: var(--muted); direction: ltr; font-family: ui-monospace, monospace; }
@@ -113,13 +116,13 @@ select { font: inherit; padding: 6px; border-radius: 6px; border: 1px solid var(
 
 .parallel { display: flex; gap: 8px; margin-top: 6px; padding: 6px 8px; background: var(--surface); border-radius: 6px; border-left: 3px solid var(--line); }
 .parallel .plabel { font: 600 0.7rem var(--ui); color: var(--muted); text-transform: uppercase; padding-top: 4px; flex: none; }
-.parallel.lxx .ptext { font-family: var(--grk); font-size: 1.1rem; }
+.parallel.lxx .ptext { font-family: var(--grk); font-size: calc(1.1rem * var(--orig-scale, 1)); }
 .hide-lxx .parallel.lxx, .hide-lxx .lxx-note, .hide-dss .parallel.dss, .hide-dss .dss-note { display: none; }
 .parallel.dss { border-left-color: var(--aramaic); }
 .dss-rows { flex: 1; display: grid; gap: 4px; }
 .dss-row { display: flex; gap: 10px; align-items: baseline; }
 .dss-row .scroll { flex: none; min-width: 4.5em; font: 0.75rem ui-monospace, monospace; color: var(--muted); border-bottom: 1px dotted var(--muted); cursor: help; }
-.dss-text { font-family: var(--heb); font-size: 1.2rem; line-height: 1.8; }
+.dss-text { font-family: var(--heb); font-size: calc(1.2rem * var(--orig-scale, 1)); line-height: 1.8; }
 .dss-text .rec, .dss-key.rec { opacity: 0.4; }
 .dss-text .unc, .dss-key.unc { text-decoration: underline dotted var(--variant); text-underline-offset: 6px; }
 .dss-text .del, .dss-key.del { text-decoration: line-through; color: var(--variant); }
@@ -131,12 +134,12 @@ select { font: inherit; padding: 6px; border-radius: 6px; border: 1px solid var(
 
 /* ---- side panel ---- */
 .panel {
-  position: fixed; top: 52px; right: 0; bottom: 0; width: min(420px, 100%); z-index: 20; overflow-y: auto;
+  position: fixed; top: var(--topbar-h, 52px); right: 0; bottom: 0; width: min(420px, 100%); z-index: 20; overflow-y: auto;
   padding: 16px 20px 40px; background: var(--surface); border-left: 1px solid var(--line);
   box-shadow: -6px 0 20px rgba(0, 0, 0, 0.08);
 }
 .panel .close { position: absolute; top: 8px; right: 12px; font-size: 1.6rem; background: none; border: 0; color: var(--muted); cursor: pointer; }
-.panel .big { font-size: 2.4rem; line-height: 1.6; }
+.panel .big { font-size: calc(2.4rem * var(--orig-scale, 1)); line-height: 1.6; }
 .panel .translit { font-style: italic; color: var(--muted); margin: 0; }
 .gloss-big { font-size: 1.1rem; margin: 4px 0 8px; }
 .morph-list, .morphemes ul { padding-left: 1.1em; margin: 0; }
@@ -150,7 +153,7 @@ select { font: inherit; padding: 6px; border-radius: 6px; border: 1px solid var(
 details summary { cursor: pointer; font-weight: 500; margin: 8px 0; }
 
 /* ---- word study ---- */
-.word-study .lemma { font-size: 2.4rem; }
+.word-study .lemma { font-size: calc(2.4rem * var(--orig-scale, 1)); }
 .cols { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; }
 .renderings .rend { position: relative; display: flex; justify-content: space-between; padding: 3px 8px; margin: 3px 0; border-radius: 4px; overflow: hidden; }
 .renderings .bar { position: absolute; inset: 0 auto 0 0; background: var(--accent-soft); z-index: 0; }
@@ -162,7 +165,7 @@ details summary { cursor: pointer; font-weight: 500; margin: 8px 0; }
 ol.occ { padding-left: 1.4em; margin: 0 0 8px; }
 ol.occ li { margin: 4px 0; }
 .snippet { font-size: 0.9rem; }
-.orig-snip { font-size: 1.05rem; }
+.orig-snip { font-size: calc(1.05rem * var(--orig-scale, 1)); }
 mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 2px; }
 .sefaria-entry { border-top: 1px solid var(--line); padding-top: 6px; }
 
@@ -170,13 +173,13 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 2
 .results { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 12px; }
 .card { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .card header { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
-.card .lemma { font-size: 1.6rem; }
+.card .lemma { font-size: calc(1.6rem * var(--orig-scale, 1)); }
 .card p { margin: 6px 0; }
 .lang { font-size: 0.75rem; padding: 0 6px; border-radius: 4px; background: var(--accent-soft); }
 .lang.aramaic { color: var(--aramaic); }
 .lemma-table { border-collapse: collapse; width: 100%; }
 .lemma-table th, .lemma-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
-.lemma-table td a { font-size: 1.2rem; }
+.lemma-table td a { font-size: calc(1.2rem * var(--orig-scale, 1)); }
 .phrase-results li { margin: 8px 0; }
 .tags .tag { font-size: 0.75rem; }
 
@@ -203,7 +206,7 @@ mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 2
 .why.syn { border-color: var(--accent); }
 .why.lxx { border-color: var(--aramaic); }
 .domains { margin: 6px 0; }
-.field-table td a { font-size: 1.15rem; }
+.field-table td a { font-size: calc(1.15rem * var(--orig-scale, 1)); }
 .card header .pick { margin-right: 2px; }
 .selbar {
   position: sticky; bottom: 0; z-index: 15; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
@@ -241,7 +244,7 @@ details.testament > summary { font-size: 1.05rem; }
 .dss-note p { margin: 4px 0; }
 .dss-note .v-x, .dss-note .v-plus, .dss-note .v-m, .dss-note .v-u, .dss-note .v-omit { padding: 0 4px; }
 .variant-list td { vertical-align: top; }
-.variant-list .vd { font-family: var(--heb); font-size: 1.1rem; unicode-bidi: isolate; display: inline-block; }
+.variant-list .vd { font-family: var(--heb); font-size: calc(1.1rem * var(--orig-scale, 1)); unicode-bidi: isolate; display: inline-block; }
 .variant-list td:last-child { direction: ltr; }
 
 /* ---- Syntax (BHSA) ---- */
@@ -277,3 +280,17 @@ details.testament > summary { font-size: 1.05rem; }
 .offline-sets td { vertical-align: middle; }
 .offline-sets progress { width: 140px; vertical-align: middle; margin-left: 6px; }
 .topnav .install { padding: 3px 10px; }
+
+/* ---- Text size control ---- */
+.textsize { position: relative; }
+.textsize > button { font: 600 0.95rem var(--grk); padding: 3px 9px; }
+.ts-pop { position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; width: 17rem; padding: 12px 14px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 28px rgba(0,0,0,.14); }
+.ts-row { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: center; margin-bottom: 10px; }
+.ts-row label { font-size: 0.85rem; }
+.ts-row output { font: 0.8rem ui-monospace, monospace; color: var(--muted); }
+.ts-row .ctl { grid-column: 1 / -1; display: flex; gap: 6px; align-items: center; }
+.ts-row input[type=range] { flex: 1; accent-color: var(--accent); }
+.ts-row .btn { padding: 0 9px; min-width: 2rem; }
+.ts-sample { margin: 2px 0 10px; text-align: center; color: var(--muted); }
+.ts-sample span { font-size: calc(1.3rem * var(--orig-scale, 1)); color: var(--ink); }
