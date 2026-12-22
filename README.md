@@ -74,6 +74,47 @@ Share → Add to Home Screen (Safari on iPhone/iPad).
 - **Updates:** `scripts/build_pwa.py` writes the shell version into `web/sw.js`. After each
   deploy the app shows "A new version is available — Reload"; downloaded data is kept.
 
+## Russian app (Подстрочник)
+
+A second, separate PWA with the same features in Russian lives at `/ru/` (keep the trailing
+slash). Install whichever you want, or both: the two have their own names, icons, settings and
+offline storage.
+
+- **Text:** the Synodal translation with Strong's numbers, shown under each verse number, with
+  **Synodal chapter and verse numbering** throughout.
+- **Word glosses:** the Synodal words tagged with the same Strong's number. This is a
+  correspondence, not a new interlinear translation; about 73% of original words have one, the
+  rest show "—".
+- **Lexicon:** a Russian translation of Strong's (AO Bible, CC BY-SA). There is no open Russian
+  equivalent of BDB, Abbott-Smith or LSJ, so those appear in English and are labelled so.
+  Variant notes and Sefaria entries are also English.
+- **Search:** Russian words and phrases by dictionary form (pymorphy3).
+
+Both apps share one web origin, and the English app's scope (`/`) contains `/ru/`. If the
+English app is already installed, the Russian page reloads once on first visit to hand over to
+its own service worker, and some browsers may open `/ru/` links inside the English app. Fully
+non-overlapping apps would need the Russian one in its own repository.
+
+Build it after the English data:
+
+```bash
+pip install pymorphy3 pymorphy3-dicts-ru
+```
+
+```bash
+python3 ru/build/fetch.py
+```
+
+```bash
+python3 ru/build/build_ru.py
+```
+
+```bash
+python3 ru/build/build_app.py
+```
+
+The app's source is in `ru/`; the build writes `web/ru/` (git-ignored).
+
 ## Run locally
 
 ```bash
@@ -138,6 +179,8 @@ Non-commercial study tool. See the in-app **Sources** page and
 - **MACULA Hebrew & Greek** (Biblica / Clear Bible): CC BY 4.0; semantic domains used with
   permission of UBS
 - **Sefaria** (live): Jastrow, BDB and Klein dictionaries on the word-study page
+- Russian app only: **Synodal translation with Strong's numbers** (swmail/RST, public domain),
+  **Russian Strong's** (AO Bible, CC BY-SA), **Clear-Bible Alignments** (verse numbering table)
 
 ## Roadmap
 

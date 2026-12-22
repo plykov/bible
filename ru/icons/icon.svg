@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#7a3b4b"/>
+  <rect x="96" y="96" width="320" height="256" rx="18" fill="#fbfaf7"/>
+  <line x1="256" y1="108" x2="256" y2="340" stroke="#7a3b4b" stroke-width="6"/>
+  <text x="176" y="260" font-family="Noto Serif Hebrew, serif" font-size="140" text-anchor="middle" fill="#7a3b4b">א</text>
+  <text x="336" y="258" font-family="Gentium Book Plus, Georgia, serif" font-size="140" text-anchor="middle" fill="#2f5d8a">α</text>
+  <text x="256" y="445" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="80" text-anchor="middle" fill="#fbfaf7">РУС</text>
+</svg>

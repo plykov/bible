@@ -1,0 +1,39 @@
+{
+  "_comment": "Russian-only upstream data, pinned. Kept separate from scripts/sources.json so the English app is unaffected.",
+  "alignments": {
+    "repo": "https://github.com/Clear-Bible/Alignments.git",
+    "commit": "c99bd0ae6946775f932517656308ca19fc706921",
+    "paths": [
+      "/data/rus/targets/**",
+      "/LICENSE.md"
+    ],
+    "license": "Синодальный перевод: общественное достояние; таблица соответствия стихов: CC BY 4.0",
+    "credit": "Clear-Bible Alignments: соответствие синодальной нумерации стихов еврейскому и греческому тексту",
+    "url": "https://github.com/Clear-Bible/Alignments"
+  },
+  "strongs_ru": {
+    "repo": "https://github.com/dubossarets-wq/ao-bible.git",
+    "commit": "c7751b48df20eae88031b61f33aaccc5ab0904f4",
+    "paths": [
+      "/data-src/strongs-ru/**",
+      "/data-src/strongs-greek-dictionary.js",
+      "/data-src/strongs-hebrew-dictionary.js",
+      "/README.md"
+    ],
+    "license": "CC BY-SA (перевод AO Bible; JSON Open Scriptures); исходный текст Стронга в общественном достоянии",
+    "credit": "Словарь Стронга на русском языке (проект AO Bible)",
+    "url": "https://github.com/dubossarets-wq/ao-bible"
+  },
+  "rst": {
+    "repo": "https://github.com/swmail/RST.git",
+    "commit": "78d6bbf343de07e06d07cf8bd32b7a38d85aea36",
+    "paths": [
+      "/RSTE_verse_words.xml",
+      "/rsthcs.conf",
+      "/README"
+    ],
+    "license": "Public Domain",
+    "credit": "Синодальный перевод (1876) с номерами Стронга (RST+, В. Столярский)",
+    "url": "https://github.com/swmail/RST"
+  }
+}

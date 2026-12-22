@@ -1,0 +1,7 @@
+
+/* ---- только русское приложение (добавляется к английскому style.css при сборке) ---- */
+.rst { margin: 4px 0 6px; font-size: 1.02rem; }
+.hide-syn .rst { display: none; }
+.family .tag { margin-right: 4px; }
+.renderings a.rlabel { color: inherit; }
+.word .gloss { max-width: 11em; }

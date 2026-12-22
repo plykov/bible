@@ -28,11 +28,11 @@ jobs:
         with:
           node-version: "20"
 
-      # Upstream datasets are pinned in scripts/sources.json; cache them by that file.
+      # Upstream datasets are pinned in the two sources.json files; cache them by those.
       - uses: actions/cache@v4
         with:
           path: .cache/sources
-          key: sources-${{ hashFiles('scripts/sources.json') }}
+          key: sources-${{ hashFiles('scripts/sources.json', 'ru/build/sources.json') }}
 
       - name: Fetch sources
         run: python scripts/fetch_sources.py
@@ -48,6 +48,19 @@ jobs:
 
       - name: Test DSS / Masoretic word classifier
         run: python scripts/test_dss_compare.py
+
+      # The Russian app is a second PWA in web/ru/, built on top of the English build's data.
+      - name: Install Russian morphology
+        run: pip install pymorphy3 pymorphy3-dicts-ru
+
+      - name: Fetch Russian sources
+        run: python ru/build/fetch.py
+
+      - name: Build Russian data
+        run: python ru/build/build_ru.py
+
+      - name: Build Russian PWA
+        run: python ru/build/build_app.py
 
       - name: Upload site
         if: github.event_name != 'pull_request'

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Библия: подстрочник</title>
+  <meta name="description" content="Еврейский, арамейский и греческий подстрочник Библии на русском: Синодальный перевод, словарь Стронга, разночтения и поиск по словам оригинала.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Hebrew:wght@400;600&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="app/style.css">
+  <script>
+    // Сохранённый размер текста применяется до первой отрисовки (см. app/textsize.js).
+    try {
+      const t = JSON.parse(localStorage.getItem("ru:text-size") || "{}");
+      if (t.ui) document.documentElement.style.setProperty("--ui-scale", t.ui);
+      if (t.orig) document.documentElement.style.setProperty("--orig-scale", t.orig);
+    } catch {}
+  </script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#7a3b4b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Подстрочник">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">Подстрочник</a>
+    <form class="searchbar" id="searchForm" role="search">
+      <input id="searchInput" type="search" placeholder="Слово по-русски, еврейское или греческое, номер Стронга (H157) или ссылка (Ин 3:16)" autocomplete="off" aria-label="Поиск">
+    </form>
+    <nav class="topnav">
+      <a href="#/r/Gen.1">Читать</a>
+      <a href="#/offline">Без сети</a>
+      <a href="#/about">Источники</a>
+      <a href="../" lang="en" hreflang="en">English</a>
+    </nav>
+  </header>
+  <main id="app" tabindex="-1"></main>
+  <aside id="panel" class="panel" aria-live="polite" hidden></aside>
+  <script type="module" src="app/main.js"></script>
+</body>
+</html>
